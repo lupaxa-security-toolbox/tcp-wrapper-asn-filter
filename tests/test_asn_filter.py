@@ -23,10 +23,7 @@ class _Reader:
         return self.record
 
 
-def _patch_database(
-    monkeypatch: pytest.MonkeyPatch,
-    record: dict[str, str] | None,
-) -> _Reader:
+def _patch_database(monkeypatch: pytest.MonkeyPatch, record: dict[str, str] | None) -> _Reader:
     reader = _Reader(record)
 
     def open_database(path: object) -> _Reader:
@@ -108,10 +105,7 @@ def test_allow_action_blocks_missing_asn(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def test_lookup_returns_asn(monkeypatch: pytest.MonkeyPatch) -> None:
-    reader = _patch_database(
-        monkeypatch,
-        {"asn": "AS15169", "as_name": "Google LLC", "country_code": "US"},
-    )
+    reader = _patch_database(monkeypatch, {"asn": "AS15169", "as_name": "Google LLC", "country_code": "US"})
 
     assert asn_filter.lookup("203.0.113.5") == "AS15169"
     assert reader.seen == ["203.0.113.5"]
